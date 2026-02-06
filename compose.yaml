@@ -1,0 +1,17 @@
+name: adminui-openiddict
+
+services:
+  database:
+    # Official Postgres image from DockerHub (we use the last version)
+    image: 'postgres:latest'
+    restart: always
+    container_name: postgres_openiddict
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: root 
+      POSTGRES_PASSWORD: p4ssw0rd
+      POSTGRES_DB: postgres
+
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
